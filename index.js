@@ -9,19 +9,16 @@ function moveBackground(event) {
     
     for(let i=0; i < shapes.length; ++i) {
         const isOdd = i %2 !== 0;
-        boolInt = isOdd ? -1 : 1;
+        const boolInt = isOdd ? -1 : 1;
         shapes[i].style.transform = `translate(${x * boolInt}px, ${y * boolInt}px)`
        
     }
 }
 
-
-
-
 function toggleContrast(){
     contrastToggle = !contrastToggle;
     if (contrastToggle) {
-        document.body.classList += " dark-theme"
+        document.body.classList.add("dark-theme")
     }
     else {
         document.body.classList.remove("dark-theme")
@@ -30,34 +27,56 @@ function toggleContrast(){
 
 function contact(event) {
     event.preventDefault();
-    const loading = document.querySelector(' .modal__overlay--loading');
-    const success = document.querySelector('.modal__overlay--success');
-    loading.classList += " modal__overlay--visible";
-    emailjs
-       .sendForm(
-            'service_p6yjkfr',
-           'template_1pk6ci9',
-            event.target,
-            'jBjfxULkr0K24R6bs'
-    )
-    .then(() => {
-        loading.classList.remove("modal__overlay--visible");
-        success.classList += " modal__overlay--visible";
-    })
-    .catch(() => {
-        loading.classList.remove("modal__overlay--success");
-            alert(
-            "The email service is temporarily unavailable. Please contact me directly at nastassiaferati@hotmail.com"
-            );
-    })
-}
 
+    const form = event.target;
+    const loading = document.querySelector(".modal__overlay--loading");
+    const success = document.querySelector(".modal__overlay--success");
+    const submitButton = document.querySelector("#contact__submit");
+
+    success.classList.remove("modal__overlay--visible");
+    loading.classList.add("modal__overlay--visible");
+    submitButton.disabled = true;
+
+    emailjs
+        .sendForm(
+            "service_teyci66",
+            "template_1pk6ci9",
+            form
+        )
+        .then(() => {
+            success.classList.add("modal__overlay--visible");
+            form.reset();
+        })
+        .catch((error) => {
+            console.error("EmailJS error:", error);
+
+            alert(
+                 "The email service is temporarily unavailable. Please contact me directly at npaliakova@gmail.com."
+            );
+        })
+        .finally(() => {
+            loading.classList.remove("modal__overlay--visible");
+            submitButton.disabled = false;
+        });
+}
 
 function toggleModal() {
     if (isModalOpen) {
         isModalOpen = false;
-        return document.body.classList.remove("modal--open");
+        document.body.classList.remove("modal--open");
+
+        return;
     }
+
+    // Reset modal overlays before reopening
+    document
+        .querySelector(".modal__overlay--success")
+        .classList.remove("modal__overlay--visible");
+
+    document
+        .querySelector(".modal__overlay--loading")
+        .classList.remove("modal__overlay--visible");
+
     isModalOpen = true;
-    document.body.classList += " modal--open";
+    document.body.classList.add("modal--open");
 }

@@ -94,7 +94,7 @@ input:focus, textarea:focus {
 }
 
 .title {
-    font-size: 120px;
+    font-size: clamp(48px, 8vw, 100px);
     margin-bottom: 12px;
     text-align: left;
     line-height: 1;
@@ -176,6 +176,12 @@ header {
     color: #242424;
 }
 
+.project__list {
+    display: grid;
+    gap: 40px;
+    
+}
+
 
 /*LANDING PAGE*/
 
@@ -194,9 +200,9 @@ header {
 }
 
 .header__para {
-    font-size: 24px;
-    line-height: 2;
-    max-width: 450px;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
 }
 
 .social__list {
@@ -580,7 +586,7 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8% 0;
+    padding: 8px 0;
 }
 
 .footer__logo--img {
@@ -602,6 +608,7 @@ footer {
 .footer__logo--popper {
    color: white
 }
+
 .footer__logo--popper {
     position: absolute;
     right: 0;
@@ -669,51 +676,52 @@ footer {
 /*SMALL PHONES, LARGE SMART PHONES */
 
 @media (max-width: 768px) {
-.title {
-    font-size: ;
-}
-.header__para {
-    font-size: 20px;
-}
-.modal {
-    top: 0;
-    left: 0;
-    transform: none;
-    height: auto;
-    width: 100%;
-    flex-direction: column-reverse;
-    border-radius: 0;
-}
-.modal__half {
-    width: 100%;
+    .title {
+        font-size: ;
+    }
+    .header__para {
+        font-size: 20px;
+    }
+    .modal {
+        top: 0;
+        left: 0;
+        transform: none;
+        height: auto;
+        width: 100%;
+        flex-direction: column-reverse;
+        border-radius: 0;
+    }
+    .modal__half {
+        width: 100%;
 
-}
+    }
 }
 
 /*Small phones */
 @media (max-width: 480px) {
-.title {
-    font-size: 52px;
-}
-.header__para {
-    font-size: 18;
-}
-.nav__link:first-child {
-    display: none;
-}
-.project__description--para {
-    display: none;
-}
-.project__description {
-    left: 0;
-    padding: 0;
-    width: 100%;
-    text-align: center;
-}
-.project__description--sub-title {
-    margin-bottom: 8px;
-}
-.modal__half {
-    padding: 40px;
-}
+    
+    .title {
+        font-size: 52px;
+    }
+    .header__para {
+        font-size: 18;
+    }
+    .nav__link:first-child {
+        display: none;
+    }
+    .project__description--para {
+        display: none;
+    }
+    .project__description {
+        left: 0;
+        padding: 0;
+        width: 100%;
+        text-align: center;
+    }
+    .project__description--sub-title {
+        margin-bottom: 8px;
+    }
+    .modal__half {
+        padding: 40px;
+    }
 }
